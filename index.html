@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+body {
+}
+
+.text1 {
+    color: red;
+    text-decoration: overline;
+}
+
+.text2 {
+    color: #7fffbb;
+    text-decoration: line-through;
+}
+
+.text3 {
+    color: rgb(98, 98, 120);
+    text-decoration: underline;
+}
+
+.text4 {
+    color: rgba(0, 0, 0, 0.4);
+    text-decoration: overline;
+}
+
+.p1 {
+    font-family: "Times New Roman", Times, serif;
+}
+
+.p2 {
+    font-family: Arial, Helvetica, sans-serif;
+}
+</style>
+</head>
+<body>
+
+<form name="myForm" onsubmit="return validateForm()">
+  Name: <input type="text" name="fname">
+  Age: <input id="id1" type="number" min="18">
+  <input type="submit" value="Login">
+</form>
+
+<p id="message"></p>
+
+<script>
+function validateForm() {
+    var x = document.forms["myForm"]["fname"].value;
+    var y = document.forms["myForm"]["id1"].value;
+    
+    // 1. Check if fields are empty
+    if (x == "" || y == "") {
+        alert("Name and age cannot be empty.");
+        return false;
+    } 
+    // 2. Check if the age is less than 18
+    else if (y < 18) {
+        alert("Validation Failed: You must be 18 or older to login.");
+        return false;
+    } 
+    // 3. If everything is correct
+    else {
+        alert("Successfully logged in");
+        return true; // Usually, we return true to let the form submit!
+    }
+}
+
+</script>
+</body>
+</html>
